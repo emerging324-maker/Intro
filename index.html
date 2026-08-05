@@ -1117,6 +1117,23 @@ function enterSite(target){
 
 skipBtn.addEventListener('click', function(){ enterSite(); });
 
+/* ------------------------------------------------------------
+   AUDIO UNLOCK — browsers block WebAudio output until the visitor
+   has interacted with the page at least once. The countdown starts
+   automatically on load (no gesture yet), so the very first tap,
+   click, touch or key press anywhere unlocks sound for every tick
+   and chime from that point on. This listener fires once and removes
+   itself; it does nothing visually and never blocks other clicks.
+   ------------------------------------------------------------ */
+['pointerdown','touchstart','click','keydown'].forEach(function(evt){
+  window.addEventListener(evt, function unlock(){
+    getAudioCtx();
+    ['pointerdown','touchstart','click','keydown'].forEach(function(e2){
+      window.removeEventListener(e2, unlock);
+    });
+  }, {once:true, passive:true});
+});
+
 runCountdown();
 
 /* ============================================================
