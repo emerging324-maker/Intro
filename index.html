@@ -639,7 +639,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;}
         <div class="chrono-sub">Seconds</div>
       </div>
     </div>
-    <div class="count-caption">LAUNCH SEQUENCE <b>&middot;</b> SHRANDHA LABS</div>
+    <div class="count-caption">PREPARING YOUR EXPERIENCE <b>&middot;</b> SHRANDHA LABS</div>
   </section>
 
   <section id="phase-transition">
@@ -916,17 +916,32 @@ function playTick(strong){
   if(!ctxA) return;
   try{
     var t = ctxA.currentTime;
+    var freq = strong ? 1046.5 : 880; /* launch beep is a full tone higher */
+    var dur = strong ? 0.34 : 0.22;
+
+    /* main tone — clear, loud beep */
     var osc = ctxA.createOscillator();
     var g = ctxA.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(strong ? 920 : 700, t);
-    osc.frequency.exponentialRampToValueAtTime(strong ? 640 : 500, t + 0.09);
+    osc.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(strong ? 0.075 : 0.045, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    g.gain.linearRampToValueAtTime(strong ? 0.6 : 0.5, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g); g.connect(ctxA.destination);
     osc.start(t);
-    osc.stop(t + 0.18);
+    osc.stop(t + dur + 0.02);
+
+    /* thin harmonic layer for a crisper, more "beep" character */
+    var osc2 = ctxA.createOscillator();
+    var g2 = ctxA.createGain();
+    osc2.type = 'square';
+    osc2.frequency.setValueAtTime(freq, t);
+    g2.gain.setValueAtTime(0, t);
+    g2.gain.linearRampToValueAtTime(strong ? 0.12 : 0.08, t + 0.008);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.6);
+    osc2.connect(g2); g2.connect(ctxA.destination);
+    osc2.start(t);
+    osc2.stop(t + dur + 0.02);
   }catch(e){ /* fail silently */ }
 }
 
