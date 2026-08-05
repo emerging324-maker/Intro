@@ -126,17 +126,6 @@ canvas#particles{position:fixed;inset:0;z-index:1;pointer-events:none;}
   to{opacity:0;filter:blur(18px);transform:scale(1.03);}
 }
 
-.skip-intro{
-  position:fixed;top:26px;right:28px;z-index:120;
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;
-  color:var(--mut-2);background:transparent;border:1px solid var(--line);
-  padding:8px 14px;border-radius:100px;cursor:pointer;
-  text-transform:uppercase;
-  transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
-}
-.skip-intro:hover{color:var(--white);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);}
-.skip-intro[hidden]{display:none;}
-
 /* ---------- Phase 1: countdown ---------- */
 #phase-countdown{
   position:absolute;inset:0;
@@ -619,8 +608,6 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;}
      SPLASH
 ============================================================ -->
 <div id="splash">
-  <button class="skip-intro" id="skipBtn">Skip Intro</button>
-
   <section id="phase-countdown">
     <div class="chrono">
       <svg class="chrono-ring" viewBox="0 0 220 220">
@@ -983,7 +970,6 @@ var phaseTransition = document.getElementById('phase-transition');
 var phaseBrand = document.getElementById('phase-brand');
 var liveBadge = document.getElementById('liveBadge');
 var statusText = document.getElementById('status-text');
-var skipBtn = document.getElementById('skipBtn');
 var ringProgress = document.getElementById('ringProgress');
 var ticksGroup = document.getElementById('ticksGroup');
 
@@ -1056,7 +1042,6 @@ function runCountdown(){
 
 function beginTransition(){
   phaseCountdown.classList.add('out');
-  skipBtn.setAttribute('hidden','');
   setTimeout(function(){
     phaseTransition.classList.add('active');
     spawnBurst();
@@ -1130,7 +1115,6 @@ function enterSite(target){
   }, 750);
 }
 
-skipBtn.addEventListener('click', function(){ enterSite(); });
 
 /* ------------------------------------------------------------
    AUDIO UNLOCK — browsers block WebAudio output until the visitor
